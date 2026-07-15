@@ -1,0 +1,17 @@
+IMPORTANT: Before building, generate icon.png from icon.svg.
+
+electron-builder requires a PNG icon (256×256px minimum) for Windows.
+The SVG file (icon.svg) is the source — convert it to PNG using any of:
+
+  Option 1 (ImageMagick):
+    convert -density 256 -resize 256x256 icon.svg icon.png
+
+  Option 2 (Inkscape):
+    inkscape --export-type=png --export-filename=icon.png -w 256 -h 256 icon.svg
+
+  Option 3 (Online converter):
+    Use any "SVG to PNG" converter (search Google), set size to 256×256
+
+Save the result as: assets/icon.png
+
+electron-builder will automatically convert the PNG to .ico for Windows.

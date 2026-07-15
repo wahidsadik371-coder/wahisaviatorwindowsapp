@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Wahid's Aviator — Cute Rocket Icon (SVG)
+     Dark background circle with a cute rocket: rounded nose, cyan fins,
+     cockpit window, and flame trail. Matches the Android app icon. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Dark background circle -->
+  <circle cx="128" cy="128" r="120" fill="#05060F"/>
+
+  <!-- Subtle cyan radial glow -->
+  <circle cx="128" cy="110" r="80" fill="url(#glow)" opacity="0.3"/>
+
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Flame trail -->
+  <path d="M128 158 L120 182 L128 170 L136 182 Z" fill="#FB923C"/>
+  <path d="M128 162 L124 176 L128 169 L132 176 Z" fill="#FBBF24"/>
+
+  <!-- Left fin -->
+  <path d="M104 138 L88 162 L104 156 Z" fill="#22D3EE"/>
+
+  <!-- Right fin -->
+  <path d="M152 138 L168 162 L152 156 Z" fill="#22D3EE"/>
+
+  <!-- Rocket body (rounded, cute) -->
+  <path d="M128 56
+    C138 56 148 72 148 100
+    L148 140
+    C148 146 144 150 140 150
+    L116 150
+    C112 150 108 146 108 140
+    L108 100
+    C108 72 118 56 128 56 Z"
+    fill="#E0F2FE" stroke="#22D3EE" stroke-width="2"/>
+
+  <!-- Nose cone tip (cyan) -->
+  <path d="M128 56
+    C133 56 138 64 140 76
+    L116 76
+    C118 64 123 56 128 56 Z"
+    fill="#22D3EE"/>
+
+  <!-- Cockpit window -->
+  <circle cx="128" cy="96" r="10" fill="#0F172A"/>
+  <circle cx="128" cy="96" r="7" fill="#22D3EE"/>
+  <!-- Window shine -->
+  <circle cx="125" cy="93" r="3" fill="#E0F2FE"/>
+
+  <!-- Body detail line -->
+  <line x1="108" y1="124" x2="148" y2="124" stroke="#22D3EE" stroke-width="1.5"/>
+</svg>

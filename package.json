@@ -1,0 +1,55 @@
+{
+  "name": "wahids-aviator",
+  "version": "1.0.0",
+  "description": "Wahid's Aviator — crash game desktop app",
+  "main": "src/main.js",
+  "author": "Wahid Sadik",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win nsis",
+    "dist": "electron-builder --win portable",
+    "pack": "electron-builder --win --dir"
+  },
+  "build": {
+    "appId": "com.wahidsadik.aviator",
+    "productName": "Wahid's Aviator",
+    "copyright": "Copyright © 2026 Wahid Sadik",
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "src/**/*",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Wahid's Aviator"
+    },
+    "portable": {
+      "artifactName": "Wahids-Aviator-Portable-${version}.exe"
+    }
+  },
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.0"
+  }
+}
