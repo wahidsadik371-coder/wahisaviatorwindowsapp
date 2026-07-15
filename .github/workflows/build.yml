@@ -9,6 +9,8 @@ on:
 jobs:
   build:
     runs-on: windows-latest
+    permissions:
+      contents: write    # needed by softprops/action-gh-release
     steps:
       - uses: actions/checkout@v4
 
@@ -20,10 +22,10 @@ jobs:
         run: npm install
 
       - name: Build portable exe
-        run: npm run dist
+        run: npx electron-builder --win portable --publish never
 
       - name: Build NSIS installer
-        run: npm run build
+        run: npx electron-builder --win nsis --publish never
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
@@ -31,7 +33,6 @@ jobs:
           name: Wahids-Aviator-Windows
           path: |
             release/*.exe
-            release/*.yml
 
       - name: Release on tag
         if: startsWith(github.ref, 'refs/tags/')
@@ -41,3 +42,5 @@ jobs:
             release/*.exe
           draft: false
           prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
